@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233856-902D-TokenGraphLaplacianRadiusCharacterizesStars",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph on $n\\ge 4$ vertices. Is it true that\n$$\n\\rho(F_k(G))=\\rho(G)\\quad\\text{for every integer }k\\text{ with }2\\le k\\le\\left\\lfloor n/2\\right\\rfloor\n$$\nif and only if $G$ is isomorphic to the star $S_n$?",
+          "title": "Song, Dalfó, Fiol and Zhang’s conjecture on the Laplacian spectral radius of token graphs",
+          "value": "The conjecture asks whether equality of the largest Laplacian eigenvalues across the specified token levels characterizes stars among finite simple graphs."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n\\ge 4$ 个顶点的有限简单图。以下等式对每个满足 $2\\le k\\le\\left\\lfloor n/2\\right\\rfloor$ 的整数 $k$ 都成立，是否当且仅当 $G$ 与星图 $S_n$ 同构？\n$$\n\\rho(F_k(G))=\\rho(G)\n$$",
+          "title": "Song、Dalfó、Fiol 和 Zhang 关于令牌图拉普拉斯谱半径的猜想",
+          "value": "该猜想询问，在所有有限简单图中，指定令牌数范围内的拉普拉斯谱半径等式能否刻画星图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaodi Song",
+          "Cristina Dalfó",
+          "Miquel Àngel Fiol",
+          "Shenggui Zhang"
+        ],
+        "locator": "Section 1, Conjecture 1.1, p. 4, arXiv:2610.00500v1",
+        "path": "README.md",
+        "prior_credit": "Song, Dalfó, Fiol and Zhang posed the conjecture. They credit Barik and Verma for the case of a graph with a vertex adjacent to every other vertex. The Trureturing formalization supplies a counterexample to the stated conjecture.",
+        "revision": "5668ec624275201f0c8fb21f66dca54ccb03767c",
+        "sha256": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604"
+      },
+      "state": "preparing",
+      "target_digest": "d5340a06f7ec0ba854078eadca80ebb0a8aeaa71ff3b77d5aafe1e60e5353c79"
+    }
+  }
 }
