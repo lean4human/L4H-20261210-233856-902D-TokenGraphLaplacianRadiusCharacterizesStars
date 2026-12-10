@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph on $n\\ge 4$ vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (hn : 4 ≤ n), ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ may be disconnected.",
+      "id": "graph-connectivity",
+      "lean_fragment": "∀ (n : ℕ) (hn : 4 ≤ n), ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of the $k$-token graph $F_k(G)$ are the $k$-element subsets of $V(G)$.",
+      "id": "token-configurations",
+      "lean_fragment": "    SimpleGraph (Set.powersetCard V k) where",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two of these subsets are adjacent exactly when their symmetric difference consists of the endpoints of an edge of $G$.",
+      "id": "token-adjacency",
+      "lean_fragment": "  Adj s t := ∃ u v, s.val \\ t.val = {u} ∧ t.val \\ s.val = {v} ∧ G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $H$, $\\rho(H)$ is the largest eigenvalue of its Laplacian $L(H)=D(H)-A(H)$, where $D(H)$ is the diagonal degree matrix and $A(H)$ is the adjacency matrix.",
+      "id": "laplacian-radius",
+      "lean_fragment": "noncomputable def songLaplacianRadius {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ := by\n  classical\n  exact if h : (Finset.univ : Finset V).Nonempty then\n    Finset.univ.sup' h (G.isHermitian_lapMatrix ℝ).eigenvalues else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(F_k(G))=\\rho(G)\\quad\\text{for every integer }k\\text{ with }2\\le k\\le\\left\\lfloor n/2\\right\\rfloor",
+      "id": "all-token-levels",
+      "lean_fragment": "    (∀ (k : ℕ), 2 ≤ k → k ≤ n / 2 → songLaplacianRadius (songTokenGraph G k) = songLaplacianRadius G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if $G$ is isomorphic to the star $S_n$?",
+      "id": "star-equivalence",
+      "lean_fragment": "↔\n      Nonempty (G ≃g SimpleGraph.starGraph (⟨0, by omega⟩ : Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The star $S_n=K_{1,n-1}$ has $n$ vertices.",
+      "id": "star-order",
+      "lean_fragment": "SimpleGraph.starGraph (⟨0, by omega⟩ : Fin n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5668ec624275201f0c8fb21f66dca54ccb03767c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the original equivalence for every finite simple graph with at least four vertices. The recorded Trureturing counterexample uses one edge and two isolated vertices to refute the implication from spectral equality to star isomorphism.",
+      "credit": "Xiaodi Song, Cristina Dalfó, Miquel Àngel Fiol and Shenggui Zhang proposed Conjecture 1.1. They credit S. Barik and P. Verma for the case with a vertex adjacent to every other vertex. Trureturing recorded the formal refutation of the conjecture as stated.",
+      "motivation": "The Laplacian spectrum of a graph is contained in the Laplacian spectrum of each token graph in the range considered. Conjecture 1.1 asks whether equality of the largest eigenvalues at every specified token level characterizes stars.",
+      "statement": "Let $G$ be a finite simple graph on $n\\ge 4$ vertices. Is it true that\n$$\n\\rho(F_k(G))=\\rho(G)\\quad\\text{for every integer }k\\text{ with }2\\le k\\le\\left\\lfloor n/2\\right\\rfloor\n$$\nif and only if $G$ is isomorphic to the star $S_n$?",
+      "title": "Song, Dalfó, Fiol and Zhang’s conjecture on the Laplacian spectral radius of token graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标把原文的等价式表述为对每个至少有四个顶点的有限简单图成立。Trureturing 登记的反例由一条边和两个孤立顶点组成，否证了从指定各层谱半径相等推出星图同构的方向。",
+      "credit": "Xiaodi Song、Cristina Dalfó、Miquel Àngel Fiol 和 Shenggui Zhang 提出猜想 1.1。作者将存在一个与其余顶点都相邻的顶点这一情形归功于 S. Barik 和 P. Verma。Trureturing 登记了对原猜想的形式化否证。",
+      "motivation": "在论文考虑的令牌数范围内，原图的拉普拉斯谱包含于各令牌图的拉普拉斯谱。猜想 1.1 询问，所有指定令牌层的最大特征值都与原图相同时，是否恰好得到星图。",
+      "statement": "设 $G$ 是有 $n\\ge 4$ 个顶点的有限简单图。以下等式对每个满足 $2\\le k\\le\\left\\lfloor n/2\\right\\rfloor$ 的整数 $k$ 都成立，是否当且仅当 $G$ 与星图 $S_n$ 同构？\n$$\n\\rho(F_k(G))=\\rho(G)\n$$",
+      "title": "Song、Dalfó、Fiol 和 Zhang 关于令牌图拉普拉斯谱半径的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233856-902D-TokenGraphLaplacianRadiusCharacterizesStars",
+  "review_scope": {
+    "boundary_cases": "The smallest admitted order is four. The only admissible level at order four or five is two. The even midpoint is included and odd orders are rounded down. The helper for the empty carrier is outside the admitted cases.",
+    "correspondence": {
+      "conclusion": "Equality of the token and original Laplacian spectral radii at every such token count holds if and only if the graph is isomorphic to the star of the same order.",
+      "correspondence": "Finite labels preserve all graph types up to isomorphism. The Lean token graph, Laplacian radius, integer bounds and graph isomorphism implement the source definitions and preserve both directions.",
+      "definitions": "Pages five and six fix the degree-minus-adjacency Laplacian, its largest eigenvalue, and token adjacency by moving an occupied vertex along an edge to an unoccupied vertex.",
+      "hypotheses": "The graph is finite and simple with at least four vertices. Every integer token count from two through the floor of half the order is tested. Graph connectivity is unrestricted.",
+      "reviewer": "site-review-IwIUqIAOU9Ur9C1dv3xkvY4KThu85vaMwEzLZf1Yixo",
+      "scope": "The review covers the complete numbered conjecture from the original four authors. Barik and Verma are credited for the universal-vertex case and Trureturing for the formal counterexample to the unrestricted claim.",
+      "source_statement": "Section 1, Conjecture 1.1, page four of arXiv version 2610.00500v1 by Song, Dalfó, Fiol and Zhang states the star equivalence for an arbitrary graph of order at least four."
+    },
+    "dependencies": "The target uses Mathlib finite subsets, simple graphs, graph isomorphisms and stars, together with the graph Laplacian and its real Hermitian eigenvalues. The fixed formal refutation is a separate solution.",
+    "domains": "The natural numbers index orders and token counts, and their constrained ranges agree with the corresponding integer ranges in the source. The base graph has a finite labeled carrier and the token vertices are its subsets of the specified size.",
+    "nonvacuity": "The graph carrier and every tested token carrier are nonempty. At every admitted order the token count of two lies in the tested range.",
+    "preparer": "site-publication-5668ec624275201f0c8fb21f66dca54ccb03767c",
+    "reviewer": "site-review-IwIUqIAOU9Ur9C1dv3xkvY4KThu85vaMwEzLZf1Yixo",
+    "source_sha256": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604",
+    "target_digest": "d5340a06f7ec0ba854078eadca80ebb0a8aeaa71ff3b77d5aafe1e60e5353c79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaodi Song",
+      "Cristina Dalfó",
+      "Miquel Àngel Fiol",
+      "Shenggui Zhang"
+    ],
+    "locator": "Section 1, Conjecture 1.1, p. 4, arXiv:2610.00500v1",
+    "path": "README.md",
+    "prior_credit": "Song, Dalfó, Fiol and Zhang posed the conjecture. They credit Barik and Verma for the case of a graph with a vertex adjacent to every other vertex. The Trureturing formalization supplies a counterexample to the stated conjecture.",
+    "revision": "5668ec624275201f0c8fb21f66dca54ccb03767c",
+    "sha256": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604"
+  },
+  "source_digest": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604",
+  "sources": {
+    "README.md": {
+      "sha256": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Star\nimport Mathlib.Data.Set.PowersetCard\n\nopen Matrix Finset\n\n/-- Two k-subsets differ by moving one token along an edge. -/\ndef songTokenGraph {V : Type*} [DecidableEq V] (G : SimpleGraph V) (k : ℕ) :\n    SimpleGraph (Set.powersetCard V k) where\n  Adj s t := ∃ u v, s.val \\ t.val = {u} ∧ t.val \\ s.val = {v} ∧ G.Adj u v\n  symm := ⟨by\n    rintro s t ⟨u, v, hu, hv, h⟩\n    exact ⟨v, u, hv, hu, h.symm⟩⟩\n  loopless := ⟨by\n    rintro s ⟨u, v, hu, hv, h⟩\n    simp at hu⟩\n\ninstance songTokenGraphDecidableAdj {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) :\n    DecidableRel (songTokenGraph G k).Adj := by\n  unfold songTokenGraph\n  infer_instance\n\n/-- The largest real eigenvalue of the Laplacian D - A; zero for the empty carrier. -/\nnoncomputable def songLaplacianRadius {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ := by\n  classical\n  exact if h : (Finset.univ : Finset V).Nonempty then\n    Finset.univ.sup' h (G.isHermitian_lapMatrix ℝ).eigenvalues else 0\n\n/-- The literal all-graphs statement of Conjecture 1.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 4 ≤ n), ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    (∀ (k : ℕ), 2 ≤ k → k ≤ n / 2 → songLaplacianRadius (songTokenGraph G k) = songLaplacianRadius G) ↔\n      Nonempty (G ≃g SimpleGraph.starGraph (⟨0, by omega⟩ : Fin n))\n",
+    "state": "preparing",
+    "target_digest": "d5340a06f7ec0ba854078eadca80ebb0a8aeaa71ff3b77d5aafe1e60e5353c79"
+  },
+  "target_id": "proposition"
+}
