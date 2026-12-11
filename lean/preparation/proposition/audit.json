@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order four is included. Orders zero through three are outside the stated proposition.",
+      "clause": "graph-domain",
+      "conclusion": "The same biconditional is required for every graph at each admitted order. Relabeling the vertices preserves its two sides.",
+      "definitions": "The finite carrier has exactly the given number of labels. A simple graph has symmetric and irreflexive adjacency.",
+      "dependencies": "Finite labels and simple graphs use Mathlib. Every adjacency predicate on a finite graph is decidable classically.",
+      "hypotheses": "The lower bound of four is the graph-order hypothesis in the conjecture. Decidability supplies computational data for finite adjacency.",
+      "nonvacuity": "At every admitted order there are simple graphs on the carrier, including the edgeless graph and the star.",
+      "quantifiers": "The order is universally quantified over natural numbers at least four, with a universal graph quantifier at each order.",
+      "scope_and_credit": "The graph-order and graph-domain clause is from the statement of Song, Dalfó, Fiol and Zhang on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph of order four with one edge and two isolated vertices is admitted by the quantifier.",
+      "clause": "graph-connectivity",
+      "conclusion": "The spectral equalities and star isomorphism are compared for both connected and disconnected graphs.",
+      "definitions": "Simple graph adjacency is symmetric and irreflexive. Reachability between arbitrary vertices is a separate property.",
+      "dependencies": "The target uses SimpleGraph on a finite carrier. No connectivity lemma is needed to state the spectral radius.",
+      "hypotheses": "Conjecture 1.1 imposes a lower bound on the order and leaves connectivity unrestricted.",
+      "nonvacuity": "The unrestricted domain includes both the four-vertex star and the disconnected witness of the formal refutation.",
+      "quantifiers": "The graph quantifier covers every adjacency relation satisfying the simple graph laws at the given order.",
+      "scope_and_credit": "Page four gives the unrestricted formulation. Blueprinted Theorem 1.5 refutes precisely that formulation using a disconnected graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admitted order has six configurations at the sole admissible token count of two.",
+      "clause": "token-configurations",
+      "conclusion": "The carrier represents exactly the configurations used for the token graph in the paper.",
+      "definitions": "The powerset-cardinality subtype represents an unordered subset with the prescribed size, encoding tokens on distinct vertices.",
+      "dependencies": "Mathlib provides the finite-subset cardinality subtype and its finite-carrier instances.",
+      "hypotheses": "All compared levels are within the order of the original graph, so subsets of the specified size exist.",
+      "nonvacuity": "At every admitted token level a subset of the required size can be chosen from the finite vertex carrier.",
+      "quantifiers": "Each token graph is formed for a given underlying graph and token count, with a vertex for every subset of that cardinality.",
+      "scope_and_credit": "The vertex definition appears in the introduction on page two and in the first paragraph of page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unchanged configuration has empty set differences. Reversing two adjacent configurations exchanges the endpoints.",
+      "clause": "token-adjacency",
+      "conclusion": "The directed singleton differences and original graph adjacency are equivalent to the source test by symmetric difference.",
+      "definitions": "The two directed set differences are the singleton containing the removed endpoint and the singleton containing the inserted endpoint.",
+      "dependencies": "The definition uses finite-set difference, singleton sets and the underlying simple graph adjacency. Finite search decides the relation.",
+      "hypotheses": "The configurations have the same cardinality. Thus a two-element symmetric difference has exactly one element on each side.",
+      "nonvacuity": "With an underlying edge and an admissible token count, one endpoint can move to the other while the remaining tokens stay fixed.",
+      "quantifiers": "The adjacency test applies to each pair of token configurations and asks for two endpoints in the underlying vertex set.",
+      "scope_and_credit": "The adjacency rule is attributed to the token graph definition in the paper, Section 2 on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean helper assigns zero to the empty carrier. The permitted graph orders and token counts use its nonempty branch.",
+      "clause": "laplacian-radius",
+      "conclusion": "The finite supremum of the Hermitian Laplacian eigenvalues is the largest eigenvalue appearing in the source definition.",
+      "definitions": "The combinatorial Laplacian subtracts adjacency from the diagonal degree matrix. Its positive semidefiniteness makes the largest eigenvalue the spectral radius.",
+      "dependencies": "Mathlib supplies the degree-minus-adjacency Laplacian, its Hermitian proof, and the real eigenvalue family.",
+      "hypotheses": "The Laplacian is real symmetric for a finite simple graph. Both input carriers used in the conjecture are nonempty.",
+      "nonvacuity": "The nonempty vertex carriers supply eigenvalue indices even for edgeless graphs, whose Laplacian is the zero matrix.",
+      "quantifiers": "The radius is defined for each finite input graph. The maximum ranges over all real Laplacian eigenvalues indexed by its vertices.",
+      "scope_and_credit": "The Laplacian and spectral radius are defined in Section 2 on page five, with the largest-eigenvalue description also on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At orders four and five the only level is two. At odd orders the upper bound rounds down. The one-token level is excluded.",
+      "clause": "all-token-levels",
+      "conclusion": "Every admitted token graph is compared with the same original graph by equality of Laplacian spectral radii.",
+      "definitions": "The quotient by two in the natural numbers rounds down. Every integer admitted by the source lower bound is a natural number.",
+      "dependencies": "Natural-number division and comparisons express the range directly, and the two radius terms use the same spectral definition.",
+      "hypotheses": "Both bounds on the token count are inclusive. The graph order is already assumed to be at least four.",
+      "nonvacuity": "The token count two satisfies both bounds for every allowed order, so the universal statement always tests at least one level.",
+      "quantifiers": "For each graph the equality must hold at every admissible token count, so the universal token quantifier is inside the left side of the biconditional.",
+      "scope_and_credit": "The equality and its entire quantified range are the left side of Conjecture 1.1 on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four, the one-edge graph has the required equality at level two and cannot be isomorphic to the three-edge star.",
+      "clause": "star-equivalence",
+      "conclusion": "The forward implication concludes star isomorphism from equality at every specified level. The reverse implication concludes those equalities from star isomorphism.",
+      "definitions": "Nonemptiness of the graph-isomorphism type asserts existence of an adjacency-preserving vertex equivalence with the star.",
+      "dependencies": "Mathlib supplies graph isomorphism and the star construction. The downstream theorem invokes the forward direction on its witness.",
+      "hypotheses": "Both sides refer to graphs on the same finite order. The lower bound ensures that zero is a valid center label.",
+      "nonvacuity": "The star itself satisfies the isomorphism side by the identity, and the fixed counterexample satisfies the equality side.",
+      "quantifiers": "At each order and graph, the biconditional connects the universal family of spectral equalities to existence of a graph isomorphism.",
+      "scope_and_credit": "The equivalent conditions belong to Conjecture 1.1. The Trureturing theorem is prior evidence for its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four the star has three leaves and three edges, consistent with the witness comparison.",
+      "clause": "star-order",
+      "conclusion": "All choices of center give isomorphic stars of the same order, so the chosen label faithfully represents the source star.",
+      "definitions": "The star has one center and all other vertices are leaves. Exactly the center-leaf pairs form edges.",
+      "dependencies": "Mathlib starGraph is defined by adjacency of a distinct pair when one endpoint is the center.",
+      "hypotheses": "The order bound ensures that the chosen center exists and the graph has at least three leaves.",
+      "nonvacuity": "The center and the remaining vertices exist throughout the domain, and an identity isomorphism exists for the resulting star.",
+      "quantifiers": "For every admitted order, the comparison star has a single specified center on the carrier of that order.",
+      "scope_and_credit": "The star is named in Conjecture 1.1 and appears with its order in the tree case, Theorem 4.4 on page sixteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "abc5ec2bd22373a5e117862a88c914e5a42aea5fd03e1e739b6cd07ea45bab07",
+  "repository": "lean4human/L4H-20261210-233856-902D-TokenGraphLaplacianRadiusCharacterizesStars",
+  "reviewer_operation": "site-review-IwIUqIAOU9Ur9C1dv3xkvY4KThu85vaMwEzLZf1Yixo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete sentence of Conjecture 1.1 on page four, the definitions on pages five and six, and the star case on page sixteen with the original manuscript and the fixed Lean target. The eight clauses account for the graph domain including disconnected graphs, both token graph definitions, the Laplacian radius, the full range of simultaneous equalities and both implications involving the star of the same order. The two decoded publication locales express the same obligation. The fixed Trureturing counterexample targets the negation of that obligation.",
+  "source_digest": "88a13b7262808eba300dbd2e43e97e4726313796b5bcd42529d6accdf0a36604",
+  "target_id": "proposition"
+}
